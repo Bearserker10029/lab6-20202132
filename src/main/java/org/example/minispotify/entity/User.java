@@ -1,7 +1,7 @@
-package org.example.lab620202132.entity;
+package org.example.minispotify.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,20 +12,21 @@ import java.io.Serializable;
 @Getter
 @Setter
 @Entity
-@Table(name = "users", schema = "minispotify_db")
+@Table(name = "users")
 public class User implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
-    private Long id;
+    private Integer id;
 
-    @Size(max = 50)
-    @NotNull
-    @Column(name = "username", nullable = false, length = 50)
+    @Size(min = 3, max = 50)
+    @NotBlank
+    @Column(name = "username", nullable = false, length = 50, unique = true)
     private String username;
 
-    @Size(max = 255)
-    @NotNull
+    @Size(min = 4, max = 255)
+    @NotBlank
     @Column(name = "password", nullable = false)
     private String password;
 
@@ -33,10 +34,7 @@ public class User implements Serializable {
     @Column(name = "enabled")
     private Boolean enabled;
 
-    @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
-
-
 }

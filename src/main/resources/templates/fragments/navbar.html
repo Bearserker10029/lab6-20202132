@@ -1,25 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="header">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
-</head>
-<body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4" th:fragment="navbar (active)">
-  <div class="container-fluid">
-    <a class="nav-link"
-       th:href="@{/}">Inicio</a>
-    <a class="nav-link"
-       th:href="@{/cliente}">Clientes</a>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:fragment="header (title)">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+        <title th:text="${title}">MiniSpotify</title>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" th:fragment="navbar (active)">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" th:href="@{/}">
+                    &#9835; MiniSpotify
+                </a>
 
-    <a class="nav-link"
-       th:href="@{/producto}">Productos</a>
-    <a class="nav-link"
-       th:href="@{/comprobante}">Comprobantes</a>
-  </div>
-</nav>
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-<script th:fragment="footer-bootstrap" th:src="@{/js/bootstrap.bundle.min.js}"></script>
-</body>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                        <!-- Opciones visibles SOLO para ADMIN -->
+                        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:classappend="${active == 'canciones' ? 'active' : ''}"
+                               th:href="@{/admin/canciones}">Canciones</a>
+                        </li>
+
+                        <!-- Opciones visibles SOLO para USER -->
+                        <li class="nav-item" sec:authorize="hasRole('USER')">
+                            <a class="nav-link"
+                               th:classappend="${active == 'playlist' ? 'active' : ''}"
+                               th:href="@{/user/playlist}">Mi Playlist</a>
+                        </li>
+                        <li class="nav-item" sec:authorize="hasRole('USER')">
+                            <a class="nav-link"
+                               th:classappend="${active == 'historial' ? 'active' : ''}"
+                               th:href="@{/user/historial}">Historial</a>
+                        </li>
+                    </ul>
+
+                    <!-- Usuario anonimo: solo enlace a login -->
+                    <div sec:authorize="isAnonymous()">
+                        <a class="btn btn-outline-light btn-sm" th:href="@{/login}">Iniciar Sesion</a>
+                    </div>
+
+                    <!-- Usuario autenticado: nombre + rol + logout -->
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-3">
+                        <span class="text-white-50">
+                            Bienvenido,
+                            <span class="fw-bold text-white" sec:authentication="name">user</span>
+                            |
+                            <span class="badge bg-success" sec:authentication="principal.authorities">[ROLE]</span>
+                        </span>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button class="btn btn-outline-light btn-sm" type="submit">Cerrar Sesion</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <script th:fragment="footer-bootstrap" th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    </body>
 </html>

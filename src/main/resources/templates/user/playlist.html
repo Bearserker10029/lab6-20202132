@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Mi Playlist - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'playlist')}"></nav>
+
+        <div th:if="${param.error == 'duplicado'}" class="alert alert-warning">
+            Esa cancion ya esta en tu playlist. No se puede agregar dos veces.
+        </div>
+        <div th:if="${param.ok == 'agregado'}" class="alert alert-success">
+            Cancion agregada correctamente a tu playlist y al historial.
+        </div>
+
+        <div class="row g-4">
+            <!-- Canciones disponibles -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold">Canciones disponibles</div>
+                    <div class="card-body p-0">
+                        <div th:if="${#lists.isEmpty(cancionesDisponibles)}" class="p-4 text-muted text-center">
+                            No hay canciones disponibles en esta sesion.
+                        </div>
+                        <table th:if="${not #lists.isEmpty(cancionesDisponibles)}" class="table table-striped mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Artista</th>
+                                <th>Genero</th>
+                                <th>Duracion</th>
+                                <th class="text-end">Accion</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="c : ${cancionesDisponibles}">
+                                <td th:text="${c.nombre}">Nombre</td>
+                                <td th:text="${c.artista}">Artista</td>
+                                <td th:text="${c.genero}">Genero</td>
+                                <td th:text="${c.duracion}">3:45</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-success"
+                                       th:href="@{|/user/playlist/agregar/${c.id}|}">Agregar</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playlist del usuario -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-dark fw-bold d-flex justify-content-between">
+                        <span>Mi Playlist</span>
+                        <span class="badge bg-dark"
+                              th:text="${#lists.size(playlist.?[estado.name() == 'AGREGADO'])}">0</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div th:if="${#lists.isEmpty(playlist)}" class="p-4 text-muted text-center">
+                            Tu playlist esta vacia. Agrega canciones desde la izquierda.
+                        </div>
+                        <table th:if="${not #lists.isEmpty(playlist)}" class="table table-hover mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>Cancion</th>
+                                <th>Artista</th>
+                                <th>Estado</th>
+                                <th class="text-end">Accion</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="p : ${playlist}">
+                                <td th:text="${p.cancion.nombre}">Nombre</td>
+                                <td th:text="${p.cancion.artista}">Artista</td>
+                                <td>
+                                    <span th:if="${p.estado.name() == 'AGREGADO'}" class="badge bg-success">Agregado</span>
+                                    <span th:unless="${p.estado.name() == 'AGREGADO'}" class="badge bg-secondary">Eliminado</span>
+                                </td>
+                                <td class="text-end">
+                                    <a th:if="${p.estado.name() == 'AGREGADO'}"
+                                       class="btn btn-sm btn-outline-danger"
+                                       th:href="@{|/user/playlist/eliminar/${p.cancion.id}|}"
+                                       onclick="return confirm('Eliminar de tu playlist?');">Quitar</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

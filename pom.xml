@@ -5,14 +5,14 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.5</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <version>3.5.0</version>
+        <relativePath/>
     </parent>
     <groupId>org.example</groupId>
-    <artifactId>lab6-20202132</artifactId>
+    <artifactId>minispotify</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>lab6-20202132</name>
-    <description>lab6-20202132</description>
+    <name>minispotify</name>
+    <description>MiniSpotify</description>
     <properties>
         <java.version>17</java.version>
     </properties>
@@ -43,7 +43,7 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
-            <version>8.0.32</version>
+            <version>9.3.0</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>

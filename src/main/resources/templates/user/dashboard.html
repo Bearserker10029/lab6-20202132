@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Dashboard - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'dashboard')}"></nav>
+
+        <div class="p-5 mb-4 bg-success text-dark rounded-3">
+            <div class="container-fluid py-3">
+                <h1 class="display-5 fw-bold">&#9835; Hola, <span sec:authentication="name">user</span>!</h1>
+                <p class="col-md-8 fs-5">
+                    Bienvenido a MiniSpotify. Tu rol es <strong sec:authentication="principal.authorities">[ROLE]</strong>.
+                </p>
+                <p class="col-md-8">
+                    Desde aqui puedes armar tu playlist personal y revisar tu historial de canciones.
+                </p>
+                <a class="btn btn-dark btn-lg" th:href="@{/user/playlist}">Ir a Mi Playlist</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Mi Playlist</h5>
+                        <p class="card-text">Explora las canciones disponibles y agregalas a tu playlist personal.</p>
+                        <a class="btn btn-outline-success" th:href="@{/user/playlist}">Abrir Playlist</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Historial</h5>
+                        <p class="card-text">Revisa las canciones que has agregado y su estado actual.</p>
+                        <a class="btn btn-outline-success" th:href="@{/user/historial}">Ver Historial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

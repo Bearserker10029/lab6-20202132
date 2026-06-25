@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Detalle Historial - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'historial')}"></nav>
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/user/historial}">Historial</a></li>
+                <li class="breadcrumb-item active">Detalle</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-dark fw-bold">Detalle de cancion</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Nombre</dt>
+                    <dd class="col-sm-9" th:text="${item.cancion.nombre}">Nombre</dd>
+
+                    <dt class="col-sm-3">Artista</dt>
+                    <dd class="col-sm-9" th:text="${item.cancion.artista}">Artista</dd>
+
+                    <dt class="col-sm-3">Genero</dt>
+                    <dd class="col-sm-9" th:text="${item.cancion.genero}">Genero</dd>
+
+                    <dt class="col-sm-3">Duracion</dt>
+                    <dd class="col-sm-9" th:text="${item.cancion.duracion}">3:45</dd>
+
+                    <dt class="col-sm-3">Fecha de agregado</dt>
+                    <dd class="col-sm-9"
+                        th:text="${#temporals.format(item.fechaAgregado, 'dd/MM/yyyy HH:mm:ss')}">fecha</dd>
+
+                    <dt class="col-sm-3">Estado</dt>
+                    <dd class="col-sm-9">
+                        <span th:if="${item.estado.name() == 'AGREGADO'}" class="badge bg-success">Agregado</span>
+                        <span th:unless="${item.estado.name() == 'AGREGADO'}" class="badge bg-secondary">Eliminado</span>
+                    </dd>
+                </dl>
+
+                <a class="btn btn-link mt-3 px-0" th:href="@{/user/historial}">&larr; Volver al historial</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Dashboard - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'dashboard')}"></nav>
+
+        <div class="p-5 mb-4 bg-success text-dark rounded-3">
+            <div class="container-fluid py-3">
+                <h1 class="display-5 fw-bold">&#9835; Bienvenido a MiniSpotify</h1>
+                <p class="col-md-8 fs-5">
+                    Hola <strong sec:authentication="name">user</strong>,
+                    tu rol es <strong sec:authentication="principal.authorities">[ROLE]</strong>.
+                </p>
+                <p class="col-md-8">
+                    Desde aqui puedes administrar las canciones disponibles en la plataforma.
+                </p>
+                <a class="btn btn-dark btn-lg" th:href="@{/admin/canciones}">Gestionar Canciones</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Canciones registradas</h5>
+                        <p class="card-text">Crea, lista y elimina canciones disponibles para todos los usuarios.</p>
+                        <a class="btn btn-outline-success" th:href="@{/admin/canciones}">Ir a Canciones</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Sesion</h5>
+                        <p class="card-text">Al cerrar sesion se eliminaran las canciones que hayas registrado en esta sesion.</p>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button class="btn btn-outline-dark" type="submit">Cerrar sesion</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

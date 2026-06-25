@@ -1,10 +1,10 @@
-package org.example.lab620202132;
+package org.example.minispotify;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Lab620202132ApplicationTests {
+class MinispotifyApplicationTests {
 
     @Test
     void contextLoads() {

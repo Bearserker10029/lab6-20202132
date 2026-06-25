@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Canciones - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'canciones')}"></nav>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Gestion de Canciones</h1>
+            <span class="badge bg-secondary">Sesion activa</span>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form de registro -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-dark fw-bold">Nueva Cancion</div>
+                    <div class="card-body">
+                        <form th:action="@{/admin/canciones/guardar}"
+                              th:object="${nuevaCancion}" method="post" class="vstack gap-3">
+                            <div>
+                                <label class="form-label" for="nombre">Nombre</label>
+                                <input class="form-control" type="text" id="nombre"
+                                       th:field="*{nombre}" required maxlength="120"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="artista">Artista</label>
+                                <input class="form-control" type="text" id="artista"
+                                       th:field="*{artista}" required maxlength="120"/>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col">
+                                    <label class="form-label" for="genero">Genero</label>
+                                    <input class="form-control" type="text" id="genero"
+                                           th:field="*{genero}" required maxlength="60"/>
+                                </div>
+                                <div class="col">
+                                    <label class="form-label" for="duracion">Duracion</label>
+                                    <input class="form-control" type="text" id="duracion"
+                                           th:field="*{duracion}" placeholder="3:45" required maxlength="10"/>
+                                </div>
+                            </div>
+                            <button class="btn btn-success" type="submit">Registrar cancion</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de canciones -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between">
+                        <span>Canciones registradas</span>
+                        <span class="badge bg-success"
+                              th:text="${#lists.size(listaCanciones)}">0</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div th:if="${#lists.isEmpty(listaCanciones)}" class="p-4 text-muted text-center">
+                            Aun no hay canciones en esta sesion. Usa el formulario para registrar la primera.
+                        </div>
+                        <table th:if="${not #lists.isEmpty(listaCanciones)}" class="table table-striped mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Artista</th>
+                                <th>Genero</th>
+                                <th>Duracion</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="c, i : ${listaCanciones}">
+                                <td th:text="${i.count}">1</td>
+                                <td th:text="${c.nombre}">Nombre</td>
+                                <td th:text="${c.artista}">Artista</td>
+                                <td th:text="${c.genero}">Genero</td>
+                                <td th:text="${c.duracion}">3:45</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-danger"
+                                       th:href="@{|/admin/canciones/eliminar/${c.id}|}"
+                                       onclick="return confirm('Eliminar esta cancion?');">Eliminar</a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

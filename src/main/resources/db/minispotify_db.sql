@@ -1,0 +1,23 @@
+CREATE DATABASE minispotify_db;
+USE minispotify_db;
+
+CREATE TABLE roles (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE users (
+id BIGINT PRIMARY KEY AUTO_INCREMENT,
+username VARCHAR(50) NOT NULL UNIQUE,
+password VARCHAR(255) NOT NULL,
+enabled BOOLEAN DEFAULT TRUE,
+role_id BIGINT NOT NULL,
+
+
+CONSTRAINT fk_user_role
+    FOREIGN KEY(role_id)
+    REFERENCES roles(id)
+);
+
+INSERT INTO roles(name) VALUES ('ROLE_ADMIN');
+INSERT INTO roles(name) VALUES ('ROLE_USER');

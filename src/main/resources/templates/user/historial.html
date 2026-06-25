@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Historial - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container px-4 pb-5">
+        <nav th:replace="~{fragments/navbar.html :: navbar (active = 'historial')}"></nav>
+
+        <h1 class="h3 mb-3">Mi Historial</h1>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between">
+                <span>Canciones registradas</span>
+                <span class="badge bg-success" th:text="${#lists.size(historial)}">0</span>
+            </div>
+            <div class="card-body p-0">
+                <div th:if="${#lists.isEmpty(historial)}" class="p-4 text-muted text-center">
+                    Aun no tienes movimientos en tu historial.
+                </div>
+                <table th:if="${not #lists.isEmpty(historial)}" class="table table-striped mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Fecha de agregado</th>
+                        <th>Nombre</th>
+                        <th>Artista</th>
+                        <th>Estado</th>
+                        <th class="text-end">Accion</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item, i : ${historial}">
+                        <td th:text="${#temporals.format(item.fechaAgregado, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                        <td th:text="${item.cancion.nombre}">Nombre</td>
+                        <td th:text="${item.cancion.artista}">Artista</td>
+                        <td>
+                            <span th:if="${item.estado.name() == 'AGREGADO'}" class="badge bg-success">Agregado</span>
+                            <span th:unless="${item.estado.name() == 'AGREGADO'}" class="badge bg-secondary">Eliminado</span>
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-success"
+                               th:href="@{|/user/historial/detalle/${i.index}|}">Ver Detalle</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>

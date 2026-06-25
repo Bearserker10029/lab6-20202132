@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar.html :: header (title = 'Registro - MiniSpotify')}"></head>
+
+<body>
+<main>
+    <div class="container py-5" style="max-width: 520px;">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3 text-center">Crear cuenta en MiniSpotify</h2>
+                <p class="text-muted small text-center mb-4">
+                    Tu cuenta se registrara automaticamente con el rol <strong>USER</strong>.
+                    Para crear administradores, editalos directamente en la BD.
+                </p>
+
+                <div th:if="${error}" class="alert alert-danger py-2" th:text="${error}"></div>
+
+                <form th:action="@{/registro/guardar}" th:object="${usuario}" method="post" class="vstack gap-3">
+                    <div>
+                        <label class="form-label" for="username">Usuario</label>
+                        <input class="form-control" type="text" id="username"
+                               th:field="*{username}" required minlength="3" maxlength="50"/>
+                        <div class="text-danger small mt-1"
+                             th:if="${#fields.hasErrors('username')}"
+                             th:errors="*{username}"></div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="password">Contrasena</label>
+                        <input class="form-control" type="password" id="password"
+                               th:field="*{password}" required minlength="4" maxlength="255"/>
+                        <div class="text-danger small mt-1"
+                             th:if="${#fields.hasErrors('password')}"
+                             th:errors="*{password}"></div>
+                    </div>
+
+                    <button class="btn btn-success w-100" type="submit">Registrarme</button>
+                    <a class="btn btn-link text-center" th:href="@{/login}">Ya tengo cuenta</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script th:replace="~{fragments/navbar.html :: footer-bootstrap}"></script>
+</body>
+</html>
